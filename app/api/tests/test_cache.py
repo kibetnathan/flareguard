@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import select
 
-from db.models import Assessment, ThreatIndicator
+from models import Assessment, ThreatIndicator
 from services.normalization import hash_url, normalize_url
 
 

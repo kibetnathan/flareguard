@@ -3,7 +3,7 @@ from __future__ import annotations
 import httpx
 from sqlalchemy import select
 
-from db.models import Assessment, AssessmentSignal
+from models import Assessment, AssessmentSignal
 from services.threat_intel.base import ProviderResult, ThreatIntelProvider
 
 

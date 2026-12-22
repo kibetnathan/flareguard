@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from config import Settings, get_settings
 from db.session import get_session
-from models.analyze import AnalyzeRequest, AnalyzeResponse
+from schemas.analyze import AnalyzeRequest, AnalyzeResponse
 from services.analysis import analyze_url
 from services.threat_intel import ThreatIntelProvider, build_providers
 

@@ -11,6 +11,7 @@ from routes import analyze
 from services.normalization import URLValidationError
 
 
+# defines FastAPI’s lifespan hook
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
@@ -32,7 +33,9 @@ def create_app() -> FastAPI:
     )
 
     @app.exception_handler(URLValidationError)
-    async def _handle_invalid_url(_request: Request, exc: URLValidationError) -> JSONResponse:
+    async def _handle_invalid_url(
+        _request: Request, exc: URLValidationError
+    ) -> JSONResponse:
         return JSONResponse(status_code=422, content={"detail": str(exc)})
 
     app.include_router(analyze.router, prefix="/api/v1")

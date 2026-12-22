@@ -11,8 +11,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from config import Settings
-from db.models import Assessment, AssessmentSignal, Domain, ThreatIndicator
-from models.analyze import (
+from models import Assessment, AssessmentSignal, Domain, ThreatIndicator
+from schemas.analyze import (
     AnalyzeResponse,
     AssessmentInfo,
     ProviderResultOut,

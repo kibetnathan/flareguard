@@ -14,6 +14,7 @@ dependencies = [
     "publicsuffixlist>=1.1.2.20261107",
     "pydantic-settings>=2.16.2",
     "requests>=2.31.0",
+    "sqlmodel>=0.0.24",
     "sqlalchemy[asyncio]>=2.0",
     "tldextract>=5.4.0",
     "uvicorn[standard]>=0.54.0",

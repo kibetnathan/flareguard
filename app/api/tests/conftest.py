@@ -4,13 +4,13 @@ import httpx
 import pytest
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.pool import StaticPool
+from sqlmodel import SQLModel
 
-import db.models  # noqa: F401  (ensure all models are registered)
+import models  # noqa: F401  (ensure all models are registered)
 from application.app import app
 from config import Settings, get_settings
-from db.base import Base
-from db.models import Brand, BrandDomain
 from db.session import get_session
+from models import Brand, BrandDomain
 from routes.analyze import get_http_client, get_providers
 from services.brands import SEED_BRANDS, slugify
 from services.threat_intel.base import ProviderResult, ThreatIntelProvider
@@ -50,7 +50,7 @@ async def engine():
         connect_args={"check_same_thread": False},
     )
     async with eng.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(SQLModel.metadata.create_all)
     yield eng
     await eng.dispose()
 
